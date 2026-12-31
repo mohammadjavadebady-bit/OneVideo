@@ -1,0 +1,97 @@
+/* Every filter is reversible. Never hide the secondary column or the player. */
+html[data-ov-watch][data-ov-recommendations] :is(
+  ytd-watch-flexy #related, ytd-watch-grid #related,
+  ytd-watch-next-secondary-results-renderer, ytd-compact-autoplay-renderer,
+  #movie_player .ytp-videowall-still, #movie_player .ytp-suggestion-set,
+  #movie_player .ytp-ce-video, #movie_player .ytp-ce-playlist,
+  #movie_player .ytp-autonav-endscreen-upnext-thumbnail,
+  #movie_player .ytp-autonav-endscreen-upnext-title,
+  #movie_player .ytp-endscreen-content, #movie_player .ytp-endscreen-paginate,
+  #movie_player .ytp-pause-overlay, #movie_player .ytp-pause-overlay-container
+),
+html[data-ov-watch][data-ov-comments] :is(ytd-comments#comments, ytd-comments-header-renderer,
+  ytd-watch-flexy #comments, ytd-watch-grid #comments, ytd-comments-entry-point-header-renderer,
+  ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"]),
+html[data-ov-watch][data-ov-chat] :is(ytd-live-chat-frame, ytd-live-chat-renderer,
+  ytd-watch-flexy #chat-container, ytd-watch-flexy #chat, ytd-watch-grid #chat,
+  ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-live-chat"]),
+html[data-ov-shorts] :is(
+  ytd-reel-shelf-renderer, ytd-reel-item-renderer, ytd-shorts-lockup-view-model,
+  yt-shorts-lockup-view-model, ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2,
+  ytd-rich-shelf-renderer[is-shorts], ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+  ytd-rich-shelf-renderer:has(ytm-shorts-lockup-view-model,ytm-shorts-lockup-view-model-v2),
+  ytd-rich-item-renderer:has(ytm-shorts-lockup-view-model,ytm-shorts-lockup-view-model-v2),
+  ytd-rich-section-renderer:has(ytd-reel-shelf-renderer),
+  ytd-guide-entry-renderer:has(a[href="/shorts"]), ytd-mini-guide-entry-renderer:has(a[href="/shorts"]),
+  ytd-guide-entry-renderer:has(a[href^="/shorts/"]), ytd-mini-guide-entry-renderer:has(a[href^="/shorts/"]),
+  :is(ytd-rich-item-renderer,ytd-video-renderer,ytd-grid-video-renderer,ytd-compact-video-renderer,
+      yt-lockup-view-model):has(a:is([href^="/shorts/"],[href^="https://www.youtube.com/shorts/"]):not(#author-text))
+),
+html[data-ov-ads] :is(
+  ytd-ad-slot-renderer, ytd-display-ad-renderer, ytd-promoted-video-renderer,
+  ytd-promoted-sparkles-web-renderer, ytd-promoted-sparkles-text-search-renderer,
+  ytd-in-feed-ad-layout-renderer, ytd-action-companion-ad-renderer, ytd-ad-break-service-renderer,
+  ytd-banner-promo-renderer, ytd-masthead-ad-v3-renderer, ytd-promoted-sparkles-text-renderer,
+  ytd-compact-promoted-video-renderer, ytd-companion-slot-renderer,
+  ytd-statement-banner-renderer[is-ad], ytd-promoted-sparkles-web-renderer,
+  ytd-player-legacy-desktop-watch-ads-renderer, ytd-search-pyv-renderer,
+  ytd-browse #masthead-ad, ytd-watch-flexy #player-ads, ytd-watch-flexy #panels #in-feed-ads,
+  [data-ov-sponsored],
+  :is(ytd-rich-item-renderer,ytd-rich-section-renderer,ytd-video-renderer,
+      ytd-compact-video-renderer,yt-lockup-view-model):has(
+    ytd-ad-slot-renderer,ytd-in-feed-ad-layout-renderer,ytd-display-ad-renderer,
+    ytd-promoted-sparkles-web-renderer,ytd-promoted-video-renderer,ad-badge-view-model,
+    yt-ad-badge-view-model,.badge-style-type-ad,.yt-badge-shape--ad,.ytBadgeShapeAd,
+    a[href^="https://www.googleadservices.com/pagead/aclk"],a[href^="https://googleads.g.doubleclick.net/aclk"]
+  )
+) { display:none !important }
+
+/* Only replace the actual home feed when our search form has mounted. */
+@font-face {
+  font-family:OneVideoEstedad;
+  src:url("chrome-extension://__MSG_@@extension_id__/fonts/Estedad.ttf");
+  font-weight:100 900;
+  font-display:swap;
+}
+#onevideo-home {display:none}
+html[data-ov-home][data-ov-recommendations] ytd-browse[page-subtype="home"]:has(> #onevideo-home)
+  > :is(ytd-two-column-browse-results-renderer,ytd-rich-grid-renderer,#header,#masthead-ad,#personal-greeting,#feed-filter-chip-bar) {
+  display:none !important;
+}
+html[data-ov-home][data-ov-recommendations] ytd-browse[page-subtype="home"] > #onevideo-home {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  box-sizing:border-box;
+  width:100%;
+  min-height:calc(100dvh - 56px);
+  padding:32px 24px clamp(70px,19vh,220px);
+  background:linear-gradient(#0e1a2b 0%,#0e1a2b00 55%) center bottom / 100% min(33.33vw,50vh) no-repeat,
+    #0e1a2b url("chrome-extension://__MSG_@@extension_id__/horizon.webp") center bottom/100% min(33.33vw,50vh) no-repeat;
+  font:500 16px/1.6 OneVideoEstedad,Arial,sans-serif;
+  color:#f5f7fa;
+}
+#onevideo-home h1{
+  display:flex;align-items:center;gap:14px;font:750 36px/1.4 OneVideoEstedad,Arial,sans-serif;
+  letter-spacing:-1px;margin:0 0 26px;color:inherit
+}
+#onevideo-home h1::before{
+  content:"";width:46px;height:46px;
+  background:url("chrome-extension://__MSG_@@extension_id__/icons/mark.png") center/contain no-repeat
+}
+#onevideo-home form{
+  display:flex;align-items:center;width:min(100%,560px);background:#15253a;
+  border-radius:18px;border:1px solid #5a6b82;box-shadow:0 10px 36px #0002;
+}
+#onevideo-home form:focus-within{border-color:#d9a441;box-shadow:0 0 0 3px #d9a44125}
+#onevideo-home input{
+  background:none;color:inherit;border:0;outline:none;font:inherit;min-width:0;flex:1;padding:15px 20px;
+}
+#onevideo-home input::placeholder{color:#bdc9d8}
+#onevideo-home button{
+  border:none;border-radius:13px;margin:6px;width:46px;height:44px;cursor:pointer;
+  background:#243752 url("chrome-extension://__MSG_@@extension_id__/icons/search.png") center/21px no-repeat;
+}
+#onevideo-home button:hover{background-color:#334965}
+#onevideo-home button:focus-visible{outline:2px solid #d9a441}

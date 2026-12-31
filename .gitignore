@@ -1,0 +1,30 @@
+# Development and test output
+node_modules/
+/art/
+.test/
+coverage/
+test-results/
+playwright-report/
+*.log
+
+# Release artifacts belong on GitHub Releases
+dist/
+*.zip
+*.crx
+
+# Local secrets, browser profiles and editor files
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+chrome-profile/
+user-data-dir/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

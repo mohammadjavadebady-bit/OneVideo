@@ -1,0 +1,20 @@
+{
+  "name": "onevideo",
+  "version": "1.0.0",
+  "description": "A Chrome extension for watching one YouTube video at a time.",
+  "scripts": {
+    "store": "node scripts/store.mjs",
+    "test": "node tests/browser.mjs",
+    "art": "node scripts/art.mjs",
+    "build": "node scripts/build.mjs",
+    "live": "node tests/live.mjs"
+  },
+  "author": "isenor",
+  "license": "MIT",
+  "devDependencies": {
+    "fflate": "^0.8.4",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6"
+  },
+  "private": true
+}
