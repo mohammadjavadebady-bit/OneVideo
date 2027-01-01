@@ -86,6 +86,7 @@
       document.querySelectorAll(card).forEach(queueCard)
     }
     watchingAds = enabled('ads')
+    playerAds.update()
     updateAutoplay()
   }
 
@@ -170,6 +171,7 @@
         }
       }
       if (checkHome && route === 'home' && state.recommendations) mountHome()
+      if (playerAds.needsPlayer() && document.getElementById('movie_player')) playerAds.update()
       if (checkToggle) updateAutoplay()
     })
     observer.observe(document,{childList:true,subtree:true,attributeFilter:['page-subtype','aria-checked']})

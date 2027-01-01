@@ -1,6 +1,6 @@
 {
   "name": "onevideo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A Chrome extension for watching one YouTube video at a time.",
   "scripts": {
     "store": "node scripts/store.mjs",

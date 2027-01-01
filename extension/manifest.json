@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "OneVideo",
   "author": "isenor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minimum_chrome_version": "120",
   "default_locale": "en",
   "description": "__MSG_description__",
@@ -16,35 +16,23 @@
     "default_title": "OneVideo",
     "default_popup": "popup.html"
   },
-  "permissions": [
-    "storage"
-  ],
+  "permissions": ["storage", "declarativeNetRequest"],
+  "background": { "service_worker": "worker.js" },
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "ads", "enabled": true, "path": "rules.json" }]
+  },
   "content_scripts": [
     {
-      "matches": [
-        "https://www.youtube.com/*"
-      ],
+      "matches": ["https://www.youtube.com/*"],
       "run_at": "document_start",
-      "css": [
-        "content.css"
-      ],
-      "js": [
-        "settings.js",
-        "content.js"
-      ]
+      "css": ["content.css"],
+      "js": ["settings.js", "ads.js", "content.js"]
     }
   ],
   "web_accessible_resources": [
     {
-      "resources": [
-        "fonts/Estedad.ttf",
-        "icons/mark.png",
-        "icons/search.png",
-        "horizon.webp"
-      ],
-      "matches": [
-        "https://www.youtube.com/*"
-      ]
+      "resources": ["fonts/Estedad.ttf", "icons/mark.png", "icons/search.png", "horizon.webp"],
+      "matches": ["https://www.youtube.com/*"]
     }
   ]
 }

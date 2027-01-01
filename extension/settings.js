@@ -4,12 +4,16 @@
 const OneVideo = (() => {
   const defaults = {
     focus: true, recommendations: true, shorts: true, comments: false,
-    chat: false, autoplay: true, ads: true,
+    chat: false, autoplay: true, ads: true, reloadLimit: 3,
     language: chrome.i18n.getUILanguage().startsWith('fa') ? 'fa' : 'en'
   }
   const state = { ...defaults }
   function assign(key, value) {
     if (!Object.hasOwn(defaults, key)) return
+    if (key === 'reloadLimit') {
+      state[key] = Number.isInteger(value) && value >= 0 && value <= 10 ? value : defaults[key]
+      return
+    }
     const valid = key === 'language' ? ['fa','en'].includes(value) : typeof value === 'boolean'
     state[key] = valid ? value : defaults[key]
   }

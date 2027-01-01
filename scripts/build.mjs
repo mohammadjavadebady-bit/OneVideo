@@ -24,7 +24,7 @@ assert.equal(manifest.version, lock.packages[''].version)
 assert.match(manifest.version, /^\d+\.\d+\.\d+$/)
 assert.equal(manifest.default_locale, 'en')
 assert.equal(manifest.description, '__MSG_description__')
-assert.deepEqual(manifest.permissions, ['storage'])
+assert.deepEqual(manifest.permissions, ['storage', 'declarativeNetRequest'])
 for (const key of ['host_permissions', 'optional_permissions', 'optional_host_permissions']) {
   assert.deepEqual(manifest[key] ?? [], [])
 }
@@ -34,7 +34,7 @@ assert.deepEqual(manifest.content_scripts, [
     matches: sites,
     run_at: 'document_start',
     css: ['content.css'],
-    js: ['settings.js', 'content.js']
+    js: ['settings.js', 'ads.js', 'content.js']
   }
 ])
 assert.deepEqual(manifest.web_accessible_resources, [{ resources: assets, matches: sites }])
@@ -45,6 +45,9 @@ const paths = [
   'manifest.json',
   'content.css',
   'content.js',
+  'ads.js',
+  'worker.js',
+  'rules.json',
   'settings.js',
   'popup.html',
   'popup.css',

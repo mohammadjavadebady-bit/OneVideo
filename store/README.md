@@ -1,6 +1,6 @@
 # OneVideo submission materials
 
-Use `../dist/OneVideo-1.0.0.zip` as the extension package. The remaining materials are for the store dashboard. This project does not publish anything automatically.
+Use `../dist/OneVideo-1.0.1.zip` as the extension package. The remaining materials are for the store dashboard. This project does not publish anything automatically.
 
 - Name — OneVideo
 - Suggested category — Productivity / Workflow & Planning
@@ -18,7 +18,9 @@ Help users watch an intentionally selected YouTube video with fewer distractions
 
 ## Permissions and privacy answers
 
-**storage** saves only the language and seven filter preferences in Chrome sync storage and applies changes across tabs. Browser sync is controlled by the user.
+**storage** saves the language, switches and reload limit in Chrome sync storage. In-memory storage.session holds one current video ID, count and resume position per retrying tab. Browser sync is controlled by the user.
+
+**declarativeNetRequest** applies local block rules for known advertising endpoints on requests initiated by www.youtube.com. The rules are disabled when Focus Mode or Block ads is off.
 
 **Site access** is limited to https://www.youtube.com/*. The content script needs this access to display the home search form, hide selected page sections and sponsored placements, and operate the native autoplay control. It processes relevant page elements locally. Resources exposed to that origin are limited to the font, backdrop and two images used in the search interface.
 

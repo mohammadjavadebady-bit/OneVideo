@@ -29,9 +29,10 @@ Open YouTube, type what you want to watch, and choose a result. OneVideo keeps t
 | Hide comments | Hide the comments section and its entry point. | Off |
 | Hide live chat | Hide the live chat panel independently of comments. | Off |
 | Disable autoplay | Use YouTube’s autoplay switch and cancel the next-video countdown when available. Leave playlists alone. | On |
-| Hide sponsored ads | Hide sponsored cards and page banners, including those in search results. | On |
+| Block ads | Block known ad requests, hide sponsored cards and overlays, and skip or temporarily mute and cover detected player ads. | On |
+| Ad reload limit per video | Choose 0–10 attempts per tab and video. Off (0) disables automatic reloads while keeping the other ad filters. | 3 |
 
-**Want to keep your home feed?** Leave Focus Mode and Hide sponsored ads on, then turn Hide recommendations off. Regular video cards stay visible.
+**Want to keep your home feed?** Leave Focus Mode and Block ads on, then turn Hide recommendations off. Regular video cards stay visible.
 
 Changes apply across open YouTube tabs where OneVideo is loaded. The popup and search screen support English and right-to-left Persian. The initial language follows Chrome’s interface language, with English as the fallback.
 
@@ -52,7 +53,7 @@ Changes apply across open YouTube tabs where OneVideo is loaded. The popup and s
 
 Use desktop Google Chrome 120 or later. You can run OneVideo directly from the included files.
 
-1. In **Releases**, download `OneVideo-1.0.0.zip` and extract it to a folder you plan to keep. If you downloaded the source or cloned the repository, use its `extension/` folder instead.
+1. In **Releases**, download `OneVideo-1.0.1.zip` and extract it to a folder you plan to keep. If you downloaded the source or cloned the repository, use its `extension/` folder instead.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked**. Select the folder that directly contains `manifest.json`.
 4. Refresh any YouTube tabs that were open before installation.
@@ -66,15 +67,18 @@ OneVideo runs in your browser. It has no analytics, remote code, developer serve
 
 | Access | Why OneVideo needs it |
 | --- | --- |
-| `storage` | The only declared API permission. Saves seven switches and the interface language with `chrome.storage.sync`. A change listener updates open tabs. Chrome may sync those preferences across devices when browser sync is enabled. |
+| `storage` | Saves seven switches, the reload limit and the interface language with `chrome.storage.sync`. A change listener updates open tabs. Chrome may sync those preferences across devices when browser sync is enabled. |
 | `https://www.youtube.com/*` | The content script runs on the desktop YouTube site to identify the current view, filter page elements, display search and operate the native autoplay controls. This is the only matched site. |
+| `declarativeNetRequest` | Chrome applies a bundled list of ad endpoint rules to requests initiated by www.youtube.com. The extension does not read traffic or response bodies. |
 | Bundled web resources | Pages on the same YouTube origin can load the local Estedad font, landscape, brand mark and search icon used by the home screen. |
 
-The search form goes directly to YouTube. The extension has no separate host permissions, optional permissions, access to browser history or network interception. See the [privacy policy in English and Persian](PRIVACY.md).
+The search form goes directly to YouTube. The extension requests no separate host permissions or browser history access. A temporary per-tab session entry keeps the current video ID, attempt count and resume position across reloads. See the [privacy policy in English and Persian](PRIVACY.md).
 
 ### Scope and limitations
 
-- The page ad filter hides visible placements. YouTube may still load them. In-stream ads and promotions inside videos are unaffected.
+- On ordinary watch pages, OneVideo tries the native Skip button first. If an ad persists, it can reload the page and attempt to resume near the last playback position. The counter survives a refresh and resets when you switch videos. After the limit, detected ads remain covered and muted until playback resumes.
+- Reloads can interrupt playback and reset page state. Select Off for uninterrupted viewing. Reloads are suppressed during detected live streams, fullscreen, picture-in-picture and active text editing.
+- Detection is best effort. Unmarked ads and sponsor segments edited into a video can still play. YouTube may restrict playback with an ad blocker enabled. Disable Block ads if playback is affected.
 - YouTube may remember the native autoplay setting. After pausing the filter, you can turn autoplay back on in the player.
 - YouTube layout changes or new sponsor labels can leave some items visible. If the home renderer is unavailable, OneVideo leaves the original page accessible.
 - Mobile YouTube, YouTube Music and embedded players on other sites are outside the extension’s scope.
@@ -93,7 +97,7 @@ The extension itself uses plain HTML, CSS and JavaScript. All npm dependencies a
 
 | Command | Purpose |
 | --- | --- |
-| `npm test` | Load the working tree in a temporary Chrome profile. Test search, both languages, sync, navigation, filters, playlists and playback with local fixtures and a silent video. |
+| `npm test` | Load the working tree in a temporary Chrome profile. Test search, both languages, sync, navigation, filters, playlists and playback with local fixtures and silent video fixtures. Set FULL_RELOAD_TEST=1 to exercise all ten automatic reloads. |
 | `npm run build` | Validate the manifest, versions, site access, permissions, locales and icons. Run the same Chrome tests against the extracted package and write the verified ZIP to `dist/`. |
 | `npm run live` | Optionally visit YouTube, search for mountain landscapes and open a result. This makes real network requests and saves diagnostic screenshots under `.test/`. YouTube may require sign-in. |
 | `npm run art` | Redraw the mountain landscape. The icons are included in the repository. To replace them, pass a 1254 × 1254 PNG with a 3 × 3 grid using `npm run art -- path/to/grid.png`. |
@@ -105,6 +109,9 @@ The extension itself uses plain HTML, CSS and JavaScript. All npm dependencies a
 extension/                 Load this directory in Chrome
   manifest.json            MV3 entry points, site scope and permissions
   settings.js              Shared defaults, validation and sync listener
+  ads.js                   Ad detection, skipping, muting and playback recovery
+  worker.js                Per-tab retry accounting and ruleset activation
+  rules.json               YouTube-scoped network filters
   popup.{html,css,js}      Bilingual controls
   content.{css,js}         Visibility rules, search, navigation and autoplay
   _locales/                English and Persian manifest descriptions

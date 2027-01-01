@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import {testAds} from './ads.mjs'
 import assert from 'node:assert/strict'
 import { launch } from './launch.mjs'
 
@@ -190,6 +191,7 @@ try {
   await wait(other, '#onevideo-home')
   await popup.click('button[lang=en]')
   await wait(other, '#onevideo-home[dir=ltr]')
+  await testAds({context,popup,click})
   assert.deepEqual(errors, [])
   console.log('PASS  protected routes, multi-tab updates, zero console errors')
 } finally {

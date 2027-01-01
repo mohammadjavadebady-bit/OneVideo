@@ -1,0 +1,75 @@
+[
+  {
+    "id": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": ["www.youtube.com"],
+      "resourceTypes": ["xmlhttprequest", "image", "script", "sub_frame", "media", "ping"],
+      "requestDomains": [
+        "googleads.g.doubleclick.net",
+        "pubads.g.doubleclick.net",
+        "securepubads.g.doubleclick.net",
+        "pagead2.googlesyndication.com",
+        "tpc.googlesyndication.com",
+        "ad.doubleclick.net"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": ["www.youtube.com"],
+      "resourceTypes": ["xmlhttprequest", "image", "script", "sub_frame", "media", "ping"],
+      "urlFilter": "|https://www.youtube.com/pagead/"
+    }
+  },
+  {
+    "id": 3,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": ["www.youtube.com"],
+      "resourceTypes": ["xmlhttprequest", "image", "script", "sub_frame", "media", "ping"],
+      "urlFilter": "|https://www.youtube.com/api/stats/ads"
+    }
+  },
+  {
+    "id": 4,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": ["www.youtube.com"],
+      "resourceTypes": ["xmlhttprequest", "image", "script", "sub_frame", "media", "ping"],
+      "urlFilter": "|https://www.youtube.com/get_video_info?adformat="
+    }
+  },
+  {
+    "id": 5,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": ["www.youtube.com"],
+      "resourceTypes": ["xmlhttprequest", "image", "script", "sub_frame", "media", "ping"],
+      "urlFilter": "|https://www.youtube.com/youtubei/v1/player/ad_break"
+    }
+  },
+  {
+    "id": 6,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "initiatorDomains": ["www.youtube.com"],
+      "resourceTypes": ["xmlhttprequest", "image", "script", "sub_frame", "media", "ping"],
+      "urlFilter": "|https://www.youtube.com/youtubei/v1/get_midroll_info"
+    }
+  }
+]

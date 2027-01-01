@@ -31,7 +31,7 @@ try {
     await popup.evaluate(() => document.fonts.ready)
     await popup.waitForTimeout(250)
     const ui = await popup.locator('body').screenshot()
-    await save(ui, 'popup-' + lang, 744, 1038)
+    await save(ui, 'popup-' + lang, 744, Math.round((await popup.locator('body').boundingBox()).height * 2))
     const page = await home.locator('#onevideo-home').screenshot()
     await save(page, 'search-' + lang, 1280, 800)
     // Present real UI captures together, leaving all text and controls intact.
@@ -40,7 +40,7 @@ try {
       #onevideo-home{padding-inline-end:490px!important;position:relative}
       #onevideo-home:lang(en){transform:scaleX(-1);padding-left:490px!important;padding-right:24px!important}
       #onevideo-home:lang(en)>*{transform:scaleX(-1)}
-      #preview{position:absolute;left:77px;top:87px;width:448px;border-radius:23px;
+      #preview{position:absolute;left:77px;top:64px;width:448px;border-radius:23px;
         box-shadow:0 0 0 1px #ffffff29,0 22px 70px #02091685}
     `
     })

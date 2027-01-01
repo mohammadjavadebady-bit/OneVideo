@@ -5,19 +5,19 @@ const copy = {
     focus:'Focus Mode', on:'Your filters are active', off:'Filters paused. Your choices are saved.',
     recommendations:'Hide recommendations', shorts:'Hide Shorts',
     comments:'Hide comments', chat:'Hide live chat',
-    autoplay:'Disable autoplay', ads:'Hide sponsored ads',
+    autoplay:'Disable autoplay', ads:'Block ads', limit:'Ad reload limit per video', zero:'Off',
     error:'Couldn’t access your settings. Please try again.',
     autoplayTip:'Turns off YouTube’s autoplay switch. You can turn it back on in the player.',
-    adsTip:'Hide sponsored cards and banners on the page. In-video ads are unaffected.'
+    adsTip:'Block known ad requests, hide sponsored cards and skip or mute detected video ads. Set the limit to zero to prevent reloads.'
   },
   fa: {
     focus:'حالت تمرکز', on:'فیلترهای شما فعال‌اند', off:'فیلترها متوقف شدند. تنظیمات شما محفوظ است.',
     recommendations:'پنهان کردن پیشنهادها', shorts:'پنهان کردن ویدیوهای کوتاه',
     comments:'پنهان کردن دیدگاه‌ها', chat:'پنهان کردن گفت‌وگوی زنده',
-    autoplay:'غیرفعال کردن پخش خودکار', ads:'پنهان کردن تبلیغات',
+    autoplay:'غیرفعال کردن پخش خودکار', ads:'مسدود کردن تبلیغات', limit:'سقف رفرش برای هر ویدیو', zero:'خاموش',
     error:'دسترسی به تنظیمات ممکن نشد. دوباره تلاش کنید.',
     autoplayTip:'پخش خودکار یوتیوب را خاموش می‌کند. می‌توانید از داخل پخش‌کننده آن را دوباره روشن کنید.',
-    adsTip:'فقط کارت‌ها و بنرهای تبلیغاتی صفحه پنهان می‌شوند. تبلیغات داخل ویدیو تغییری نمی‌کنند.'
+    adsTip:'تبلیغات شناسایی‌شده رد یا بی‌صدا می‌شوند. برای جلوگیری از رفرش خودکار، سقف را روی صفر بگذارید.'
   }
 }
 const section = document.querySelector('section')
@@ -37,6 +37,9 @@ for (const key of filters) {
   section.append(label)
 }
 
+const limit = document.getElementById('reloadLimit')
+for (let n = 0; n <= 10; n++) limit.add(new Option(String(n), String(n)))
+
 function render(settings) {
   const lang = settings.language
   const t = copy[lang]
@@ -54,7 +57,36 @@ function render(settings) {
     const tip = t[input.id+'Tip']
     if (tip) input.parentElement.title = tip
   }
+  limit.previousElementSibling.textContent = t.limit
+  limit.disabled = !settings.ads
+  limit.parentElement.title = t.adsTip
+  for (const option of limit.options) option.text = option.index ? option.index.toLocaleString(lang) : t.zero
+  limit.value = String(settings.reloadLimit)
   alertBox.textContent = t.error
+  showConnection(settings)
+}
+let statusRequest = 0
+async function showConnection({focus, ads, language, reloadLimit}) {
+  const request = ++statusRequest
+  if (!focus || !ads) return
+  const fa = language === 'fa'
+  const status = document.getElementById('status')
+  try {
+    const [tab] = await chrome.tabs.query({active:true, currentWindow:true})
+    if (!tab?.id || tab.id === (await chrome.tabs.getCurrent())?.id) return
+    const info = await chrome.tabs.sendMessage(tab.id, {type:'ov-status'}, {frameId:0})
+    if (request !== statusRequest || !info?.watch) return
+    const number = n => n.toLocaleString(language)
+    if (!info.player) status.textContent = fa ? 'پخش‌کننده پیدا نشد' : 'Player not found'
+    else if (!info.ready) status.textContent = fa ? 'رفرش آماده نیست' : 'Reload not ready'
+    else if (!reloadLimit) status.textContent = fa ? 'رفرش خودکار خاموش است' : 'Auto reload off'
+    else if (info.count >= reloadLimit) status.textContent = fa ? 'سقف رفرش پر شده' : 'Reload limit reached'
+    else status.textContent = fa
+      ? (info.detected ? 'تبلیغ' : 'متصل') + ' · ' + number(info.count) + ' از ' + number(reloadLimit) + ' رفرش'
+      : (info.detected ? 'Ad detected' : 'Connected') + ' · ' + number(info.count) + '/' + number(reloadLimit) + ' reloads'
+  } catch {
+    if (request === statusRequest) status.textContent = fa ? 'به یوتیوب متصل نیست' : 'Not connected to YouTube'
+  }
 }
 async function save(key,value) {
   alertBox.hidden = true
@@ -67,4 +99,4 @@ async function save(key,value) {
 }
 OneVideo.subscribe(render, () => {alertBox.hidden = false})
 for (const b of buttons) b.onclick = () => save('language', b.lang)
-document.addEventListener('change', e => save(e.target.id,e.target.checked))
+document.addEventListener('change', e => save(e.target.id, e.target === limit ? Number(limit.value) : e.target.checked))

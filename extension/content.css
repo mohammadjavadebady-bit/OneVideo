@@ -95,3 +95,12 @@ html[data-ov-home][data-ov-recommendations] ytd-browse[page-subtype="home"] > #o
 }
 #onevideo-home button:hover{background-color:#334965}
 #onevideo-home button:focus-visible{outline:2px solid #d9a441}
+
+html[data-ov-ads] #movie_player :is(.ytp-ad-overlay-container,.ytp-ad-image-overlay,.ytp-ad-overlay-slot,.ytp-ad-action-interstitial-background-container,.ytp-ad-player-overlay-flyout-cta) {
+  display:none !important;
+}
+html[data-ov-ads] #movie_player[data-ov-break] video {opacity:0 !important}
+html[data-ov-ads] #movie_player[data-ov-break]::before {
+  content:attr(data-ov-break);position:absolute;inset:0;display:grid;place-items:center;
+  background:#0e1a2b;color:#d9a441;font:550 16px OneVideoEstedad,sans-serif;pointer-events:none;
+}
