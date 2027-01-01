@@ -53,7 +53,7 @@ Changes apply across open YouTube tabs where OneVideo is loaded. The popup and s
 
 Use desktop Google Chrome 120 or later. You can run OneVideo directly from the included files.
 
-1. In **Releases**, download `OneVideo-1.0.1.zip` and extract it to a folder you plan to keep. If you downloaded the source or cloned the repository, use its `extension/` folder instead.
+1. In **Releases**, download `OneVideo-1.1.0.zip` and extract it to a folder you plan to keep. If you downloaded the source or cloned the repository, use its `extension/` folder instead.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked**. Select the folder that directly contains `manifest.json`.
 4. Refresh any YouTube tabs that were open before installation.

@@ -1,6 +1,6 @@
 # OneVideo submission materials
 
-Use `../dist/OneVideo-1.0.1.zip` as the extension package. The remaining materials are for the store dashboard. This project does not publish anything automatically.
+Use `../dist/OneVideo-1.1.0.zip` as the extension package. The remaining materials are for the store dashboard. This project does not publish anything automatically.
 
 - Name — OneVideo
 - Suggested category — Productivity / Workflow & Planning

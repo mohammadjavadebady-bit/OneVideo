@@ -1,6 +1,6 @@
 # OneVideo privacy policy
 
-Version 1.0.1
+Version 1.1.0
 
 OneVideo helps you choose what appears on the desktop YouTube website. The developer does not collect, receive, sell or share your personal information. There is no OneVideo account, server, analytics, tracking, advertising network or remote code.
 
@@ -24,7 +24,7 @@ Use the popup to change preferences or pause filtering. You can stop OneVideo by
 
 # سیاست حریم خصوصی OneVideo
 
-نسخهٔ ۱٫۰٫۱
+نسخهٔ ۱٫۱٫۰
 
 توسعه‌دهنده هیچ اطلاعات شخصی‌ای را گردآوری، دریافت، واگذار یا معامله نمی‌کند. افزونه حساب کاربری، سرور، ابزار آمارگیری، ردیاب یا کد راه دور ندارد.
 
